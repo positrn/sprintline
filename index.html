@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sprint Line - The Ultimate Sprinting Game</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="app"></div>
+
+    <!-- START SCREEN -->
+    <template id="screen-start">
+        <div class="screen start-screen">
+            <div class="start-container">
+                <h1 class="game-title">🏃 SPRINT LINE</h1>
+                <p class="game-subtitle">Become a Sprint Champion</p>
+                <div class="currency-display">
+                    <span class="currency-label">💰 Currency:</span>
+                    <span class="currency-amount">0</span>
+                </div>
+                <div class="button-grid">
+                    <button class="btn btn-play" data-screen="play">▶ PLAY</button>
+                    <button class="btn btn-recruit" data-screen="recruit">👥 RECRUIT</button>
+                    <button class="btn btn-sponsor" data-screen="sponsor">📋 SPONSOR</button>
+                    <button class="btn btn-shop" data-screen="shop">🛍 SHOP</button>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <!-- PLAY SCREEN -->
+    <template id="screen-play">
+        <div class="screen play-screen">
+            <div class="play-container">
+                <h2>SELECT ATHLETE & DISTANCE</h2>
+                
+                <div class="selection-panel">
+                    <div class="athlete-selection">
+                        <h3>Choose Athlete:</h3>
+                        <div class="athlete-list" id="athlete-list"></div>
+                    </div>
+                    
+                    <div class="distance-selection">
+                        <h3>Choose Distance:</h3>
+                        <div class="distance-buttons">
+                            <button class="btn btn-distance" data-distance="100">100m</button>
+                            <button class="btn btn-distance" data-distance="200">200m</button>
+                            <button class="btn btn-distance" data-distance="400">400m</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="race-display" class="race-display" style="display: none;">
+                    <div class="race-info">
+                        <span id="race-athlete"></span> - <span id="race-distance"></span>
+                    </div>
+                    <div class="race-track">
+                        <div class="runner" id="runner">🏃</div>
+                    </div>
+                    <div class="race-result" id="race-result"></div>
+                </div>
+                
+                <div class="button-group">
+                    <button class="btn btn-start" id="start-race">START RACE</button>
+                    <button class="btn btn-back" data-screen="start">BACK</button>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <!-- RECRUIT SCREEN -->
+    <template id="screen-recruit">
+        <div class="screen recruit-screen">
+            <div class="recruit-container">
+                <h2>RECRUIT ATHLETES</h2>
+                <p class="info-text">Your Team: <span id="team-count">1</span>/6</p>
+                
+                <div class="recruit-pool" id="recruit-pool"></div>
+                
+                <div class="your-team">
+                    <h3>Your Current Team:</h3>
+                    <div class="team-list" id="team-list"></div>
+                </div>
+                
+                <button class="btn btn-back" data-screen="start">BACK</button>
+            </div>
+        </div>
+    </template>
+
+    <!-- SPONSOR SCREEN -->
+    <template id="screen-sponsor">
+        <div class="screen sponsor-screen">
+            <div class="sponsor-container">
+                <h2>SPONSOR MISSIONS</h2>
+                <p class="info-text">Complete missions to earn currency!</p>
+                
+                <div class="missions-list" id="missions-list"></div>
+                
+                <button class="btn btn-back" data-screen="start">BACK</button>
+            </div>
+        </div>
+    </template>
+
+    <!-- SHOP SCREEN -->
+    <template id="screen-shop">
+        <div class="screen shop-screen">
+            <div class="shop-container">
+                <h2>UPGRADE SHOP</h2>
+                <p class="info-text">Buy upgrades to boost all athletes!</p>
+                
+                <div class="shop-items" id="shop-items"></div>
+                
+                <button class="btn btn-back" data-screen="start">BACK</button>
+            </div>
+        </div>
+    </template>
+
+    <script src="js/data.js"></script>
+    <script src="js/game.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
